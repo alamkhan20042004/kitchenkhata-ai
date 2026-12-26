@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+test('required project files',()=>{for(const file of ['public/index.html','public/app.js','public/style.css','api/ai.js','vercel.json'])assert.ok(fs.existsSync(new URL('../'+file,import.meta.url)))});
+test('frontend includes stock, money and advisor',()=>{const html=fs.readFileSync(new URL('../public/index.html',import.meta.url),'utf8');for(const term of ['ingredientForm','movementForm','moneyForm','adviceBtn','quickForm'])assert.ok(html.includes(term))});
+test('server API key stays server-side',()=>{const js=fs.readFileSync(new URL('../public/app.js',import.meta.url),'utf8');assert.ok(!js.includes('GEMINI_API_KEY'));const api=fs.readFileSync(new URL('../api/ai.js',import.meta.url),'utf8');assert.ok(api.includes('process.env.GEMINI_API_KEY'))});
